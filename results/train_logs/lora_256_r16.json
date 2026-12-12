@@ -1,0 +1,86 @@
+{
+  "args": {
+    "feats": "~/projects/cs5100-out/feats_256",
+    "out_dir": "~/projects/cs5100-out/lora_256_r16",
+    "rank": 16,
+    "alpha": 16.0,
+    "first_block": 0,
+    "targets": "attn.qkv,attn.proj,mlp.w3",
+    "epochs": 10,
+    "lr": 0.0003,
+    "batch": 32,
+    "cos_weight": 0.1,
+    "seed": 0,
+    "repo": "~/projects/fast-sam-3d-body"
+  },
+  "trainable_params": 7208960,
+  "model_params": 1285504628,
+  "before": {
+    "val_relative_error": 0.3865015132523717,
+    "val_cosine": 0.9227378368377686
+  },
+  "rows": [
+    {
+      "epoch": 1,
+      "train_loss": 0.013260985292494297,
+      "val_relative_error": 0.20348316910265823,
+      "val_cosine": 0.9766179323196411
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.004854924180855353,
+      "val_relative_error": 0.18277543399627452,
+      "val_cosine": 0.9811206459999084
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.004079695928841829,
+      "val_relative_error": 0.17578862285633134,
+      "val_cosine": 0.9824831485748291
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0037277855599919954,
+      "val_relative_error": 0.17149523650684953,
+      "val_cosine": 0.98331618309021
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.003513747484733661,
+      "val_relative_error": 0.16869626421849052,
+      "val_cosine": 0.9838434457778931
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0033762296363711356,
+      "val_relative_error": 0.1669276969745426,
+      "val_cosine": 0.9841742515563965
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.003285912337402503,
+      "val_relative_error": 0.16645272797413033,
+      "val_cosine": 0.9842599630355835
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0032327252582957347,
+      "val_relative_error": 0.16612938197211566,
+      "val_cosine": 0.9843188524246216
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.003205529036621253,
+      "val_relative_error": 0.1659947492095176,
+      "val_cosine": 0.9843432903289795
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.003196081250905991,
+      "val_relative_error": 0.16594129447296108,
+      "val_cosine": 0.98435378074646
+    }
+  ],
+  "train_seconds": 355.58581805229187,
+  "peak_train_memory_mb": 25591.1279296875
+}

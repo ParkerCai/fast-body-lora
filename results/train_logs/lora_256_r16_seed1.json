@@ -1,0 +1,96 @@
+{
+  "args": {
+    "feats": "~/projects/cs5100-out/feats_256",
+    "out_dir": "~/projects/cs5100-out/lora_256_r16_seed1",
+    "rank": 16,
+    "alpha": 16.0,
+    "first_block": 0,
+    "targets": "attn.qkv,attn.proj,mlp.w3",
+    "epochs": 10,
+    "lr": 0.0003,
+    "batch": 32,
+    "cos_weight": 0.1,
+    "seed": 1,
+    "repo": "~/projects/fast-sam-3d-body"
+  },
+  "trainable_params": 7208960,
+  "model_params": 1285504628,
+  "before": {
+    "val_relative_error": 0.3865015132523717,
+    "val_cosine": 0.9227378368377686
+  },
+  "rows": [
+    {
+      "epoch": 1,
+      "train_loss": 0.013265590174744527,
+      "train_relative_error": 0.1980001171691915,
+      "val_relative_error": 0.20283981282963354,
+      "val_cosine": 0.9767559170722961
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.004853128092984359,
+      "train_relative_error": 0.17174149992514307,
+      "val_relative_error": 0.18177381122189,
+      "val_cosine": 0.9813207387924194
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.00407502223427097,
+      "train_relative_error": 0.16204036457718513,
+      "val_relative_error": 0.17516995128820115,
+      "val_cosine": 0.9826003909111023
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.003725342956682046,
+      "train_relative_error": 0.15652775456213983,
+      "val_relative_error": 0.17069730876374495,
+      "val_cosine": 0.9834710955619812
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0035115007770558197,
+      "train_relative_error": 0.15276651703149893,
+      "val_relative_error": 0.16872405613535799,
+      "val_cosine": 0.9838329553604126
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0033745962095757327,
+      "train_relative_error": 0.1504057302915684,
+      "val_relative_error": 0.16756670149084554,
+      "val_cosine": 0.9840486645698547
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.003284366654853026,
+      "train_relative_error": 0.14890754907437687,
+      "val_relative_error": 0.16609266991987762,
+      "val_cosine": 0.9843277931213379
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.003230754353106022,
+      "train_relative_error": 0.14803425449366184,
+      "val_relative_error": 0.166072311384131,
+      "val_cosine": 0.9843313694000244
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0032030909719566506,
+      "train_relative_error": 0.14770077141968413,
+      "val_relative_error": 0.1659590047892171,
+      "val_cosine": 0.9843510985374451
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0031936928865810236,
+      "train_relative_error": 0.1476506024744354,
+      "val_relative_error": 0.166000159665659,
+      "val_cosine": 0.9843437075614929
+    }
+  ],
+  "train_seconds": 433.2528200149536,
+  "peak_train_memory_mb": 25591.1279296875
+}

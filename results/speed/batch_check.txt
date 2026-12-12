@@ -1,0 +1,9 @@
+Batched inference check (256 input, 16 test frames, batch of 16 against one frame at a time)
+
+encoder half precision (as used): single twice max 0.0005 mm | batched vs single: all 70 keypoints mean 0.992 max 12.077 mm | 12 limb joints mean 0.573 max 7.612 mm | feature relative diff 0.01477
+encoder full precision:           single twice max 0.0005 mm | batched vs single: all 70 keypoints mean 0.001 max 0.002 mm | 12 limb joints mean 0.000 max 0.002 mm | feature relative diff 0.00000
+
+Reading: with a full-precision encoder, a batched run gives the same keypoints as single runs,
+so the batching itself is correct. With the half-precision encoder the pipeline uses, rounding
+depends on the batch size and moves limb joints by 0.6 mm on average. Accuracy over the whole
+test set with batch 32 is in batched_accuracy_check.json.

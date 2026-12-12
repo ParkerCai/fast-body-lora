@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+desktop.ini
+.DS_Store
+
+# Weights and dataset footage stay out of the repo
+*.pt
+*.pth
+*.mp4
+demo_stairs/

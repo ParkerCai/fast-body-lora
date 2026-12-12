@@ -1,0 +1,64 @@
+{
+  "kind": "linear",
+  "before": {
+    "val_relative_error": 0.38625198394651317,
+    "val_cosine": 0.9228370785713196
+  },
+  "train_frames": 3000,
+  "rows": [
+    {
+      "alpha": 0.001,
+      "val_relative_error": 0.2255233693631615,
+      "val_cosine": 0.9717855453491211,
+      "file": "linear_alpha0.001.pt"
+    },
+    {
+      "alpha": 0.003,
+      "val_relative_error": 0.22494363236665074,
+      "val_cosine": 0.9719518423080444,
+      "file": "linear_alpha0.003.pt"
+    },
+    {
+      "alpha": 0.01,
+      "val_relative_error": 0.22483617817865714,
+      "val_cosine": 0.9720125198364258,
+      "file": "linear_alpha0.01.pt"
+    },
+    {
+      "alpha": 0.03,
+      "val_relative_error": 0.22858916504139917,
+      "val_cosine": 0.9710794687271118,
+      "file": "linear_alpha0.03.pt"
+    },
+    {
+      "alpha": 0.1,
+      "val_relative_error": 0.24100396836552607,
+      "val_cosine": 0.9678784608840942,
+      "file": "linear_alpha0.1.pt"
+    },
+    {
+      "alpha": 0.3,
+      "val_relative_error": 0.2586119883498213,
+      "val_cosine": 0.9632039666175842,
+      "file": "linear_alpha0.3.pt"
+    },
+    {
+      "alpha": 1,
+      "val_relative_error": 0.28064557277839464,
+      "val_cosine": 0.9571466445922852,
+      "file": "linear_alpha1.pt"
+    },
+    {
+      "alpha": 3,
+      "val_relative_error": 0.3012586498453874,
+      "val_cosine": 0.951299250125885,
+      "file": "linear_alpha3.pt"
+    },
+    {
+      "alpha": 10,
+      "val_relative_error": 0.32306460713412677,
+      "val_cosine": 0.9448977112770081,
+      "file": "linear_alpha10.pt"
+    }
+  ]
+}
