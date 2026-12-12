@@ -67,7 +67,7 @@ Outputs go to `~/projects/cs5100-out`. Set `PY`, `DATA` or `OUT` to change the P
 | `scripts/` | Inference, training, speed benchmarks and the run scripts |
 | `eval/` | Metrics on 12 limb joints, with bootstrap confidence intervals |
 | `results/` | Tables, per-run results, training logs, speed measurements, GPU time |
-| `figures/` | Diagrams from the original proposal, which planned head-only training at 448 or 384. The final method differs (see Method). |
+| `figures/` | `figure-3-final-method.png` shows the final method. Figures 1 and 2 are from the original proposal, which planned head-only training at 448 or 384. |
 
 ## Limits
 
