@@ -82,3 +82,7 @@ Outputs go to `~/projects/cs5100-out`. Set `PY`, `DATA` or `OUT` to change the P
 - [3DPW](https://virtualhumans.mpi-inf.mpg.de/3DPW/) dataset (von Marcard et al., ECCV 2018), for research use under its own license.
 
 This repo holds no model weights and no dataset files.
+
+## License
+
+The code in this repo is under the [MIT License](LICENSE). The upstream model and the dataset keep their own licenses.
