@@ -81,8 +81,16 @@ Outputs go to `~/projects/cs5100-out`. Set `PY`, `DATA` or `OUT` to change the P
 - [Fast SAM 3D Body](https://github.com/yangtiming/Fast-SAM-3D-Body) and Meta's SAM 3D Body model, under their own licenses.
 - [3DPW](https://virtualhumans.mpi-inf.mpg.de/3DPW/) dataset (von Marcard et al., ECCV 2018), for research use under its own license.
 
-This repo holds no model weights and no dataset files.
+This repo holds no base-model weights and no dataset files.
+
+## Weights
+
+The six final LoRA files (256 and 224, three seeds each, 28 MB per file) are attached to the
+[weights-v1 release](https://github.com/ParkerCai/fast-body-lora/releases/tag/weights-v1).
+See [weights/README.md](weights/README.md) for how to use them and for their license. They are for non-commercial research only.
 
 ## License
 
-The code in this repo is under the [MIT License](LICENSE). The upstream model and the dataset keep their own licenses.
+The code in this repo is under the [MIT License](LICENSE). The LoRA weights are not: they are a derivative of
+SAM 3D Body and are distributed under Meta's SAM and DINOv3 licenses (see [weights/README.md](weights/README.md)).
+The upstream model and the dataset keep their own licenses.
