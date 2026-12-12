@@ -29,6 +29,12 @@ res_dir = Path(args.results).expanduser()
 (res_dir / "runs").mkdir(parents=True, exist_ok=True)
 (res_dir / "train_logs").mkdir(parents=True, exist_ok=True)
 
+
+def copy_public(src, dst):
+    """Copy a text file, writing the home folder as ~ so the copy is safe to publish."""
+    text = Path(src).read_text(encoding="utf-8").replace(str(Path.home()), "~")
+    Path(dst).write_text(text, encoding="utf-8")
+
 METHOD_NAMES = {
     "head_only": "Head only, gradient training (proposal method)",
     "ridge": "Head only, closed-form edit",
@@ -72,7 +78,7 @@ for d in sorted(root.glob("eval_*")):
 rows = []
 for d in sorted(by_real.values(), key=lambda p: p.name):
     data = json.load(open(d / "results.json"))
-    shutil.copy(d / "results.json", res_dir / "runs" / f"{d.name}.json")
+    copy_public(d / "results.json", res_dir / "runs" / f"{d.name}.json")
     rec = data.get("recovery")
     if not rec:
         for run, r in data["runs"].items():
@@ -109,9 +115,9 @@ with open(res_dir / "all_results.csv", "w", newline="") as f:
 
 for log in root.glob("*/train_log.json"):
     if not log.parent.is_symlink():
-        shutil.copy(log, res_dir / "train_logs" / f"{log.parent.name}.json")
+        copy_public(log, res_dir / "train_logs" / f"{log.parent.name}.json")
 for log in root.glob("*/fit_log.json"):
-    shutil.copy(log, res_dir / "train_logs" / f"{log.parent.name}_fit.json")
+    copy_public(log, res_dir / "train_logs" / f"{log.parent.name}_fit.json")
 if (root / "gpu_time.csv").exists():
     shutil.copy(root / "gpu_time.csv", res_dir / "gpu_time.csv")
 

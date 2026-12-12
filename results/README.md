@@ -69,6 +69,7 @@ pose + pose token, 12,000 training frames, rank 64.
 | `speed/batched_accuracy_check.json`, `speed/batched_accuracy_check_final.json` | Batch-32 vs one-at-a-time accuracy |
 | `gpu_time.csv` | Measured seconds per job (72 jobs, 257 minutes). Jobs before step 1 of the narrowed plan were not logged. |
 | `256/`, `384/` | Earlier result files |
+| `weights/lora_{256,224}_pose_seed{0,1,2}.pt` | Final LoRA weights (28 MB each). Kept locally, not in the git repo. Use with `scripts/infer_3dpw.py --img_size SIZE --lora FILE --lora_merge` |
 
 Rebuild the tables: `python scripts/summarize_results.py --results results`.
-Model weights, predictions and cached data are not in this repo.
+Other weights, predictions and cached data are not in this repo; the scripts write them to `~/projects/cs5100-out/`.

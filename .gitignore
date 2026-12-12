@@ -8,3 +8,9 @@ desktop.ini
 *.pth
 *.mp4
 demo_stairs/
+
+# Local-only files in the project folder
+results/weights/
+demo/
+*.pdf
+*.url
