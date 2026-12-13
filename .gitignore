@@ -8,6 +8,8 @@ desktop.ini
 *.pth
 *.mp4
 !/figures/two-person-pose.mp4
+!/figures/duo_compare.mp4
+!/figures/stairs.mp4
 demo_stairs/
 
 # Local-only files in the project folder

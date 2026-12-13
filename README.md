@@ -11,15 +11,48 @@ Course project for CS 5100 Foundations of AI, Northeastern University, Fall 2026
 
 ## Two-person demo
 
-The adapted model processes two 256 × 256 crops from the same [3DPW](https://virtualhumans.mpi-inf.mpg.de/3DPW/) frame in one batch.
-Purple and teal mark the 12 predicted joints for each person. The rotating view shows the poses
-before [temporal stabilization](#optional-video-stabilization).
+The adapted 256 model estimates two poses in one batch from each [3DPW](https://virtualhumans.mpi-inf.mpg.de/3DPW/) frame.
+The left panel shows the camera projection. The right panel rotates the same predictions.
+Purple and teal identify the two people across both views.
 
 <p align="center">
   <a href="figures/two-person-pose.mp4?raw=1">
-    <img src="figures/two-person-pose.webp" width="448" alt="Two gray 3D figures with purple and teal joints face each other as the person on the right raises both hands.">
+    <img src="figures/two-person-pose.webp" width="896" alt="Two people gesture in a camera projection and a rotating view. A panel below tracks pose updates, model time, delay and skipped frames.">
   </a><br>
-  <a href="figures/two-person-pose.mp4?raw=1">Download the demo (MP4, 1.9 MB)</a> · 8 seconds · 30 fps playback
+  <a href="figures/two-person-pose.mp4?raw=1">Download the two-person demo (MP4)</a>
+</p>
+
+Each MP4 shows all 240 frames in 8 seconds at 30 fps. All three clips use rendered poses in place of
+the original camera footage and show the predictions before [temporal stabilization](#optional-video-stabilization).
+
+## Model comparisons
+
+The charts show hip-aligned mean joint error (MPJPE) over 12 joints in millimeters. Lower is better.
+Model timings and skipped-frame counts come from separate 30 Hz CUDA Graph replays on an RTX 5090.
+Each model received decoded frames and supplied person boxes. Timing excludes camera capture,
+video decoding, person detection and rendering.
+
+### Two people gesturing
+
+Adaptation reduced the mean error from 64.5 to 57.6 mm across both people.
+In the timed replay, the adapted model processed all 240 frames. The original 512 model skipped 40.
+
+<p align="center">
+  <a href="figures/duo_compare.mp4?raw=1">
+    <img src="figures/duo_compare.webp" width="896" alt="Two people seen from the camera angle and in three synchronized views comparing original 512, original 256 and adapted 256 predictions.">
+  </a><br>
+  <a href="figures/duo_compare.mp4?raw=1">Download duo_compare.mp4</a>
+</p>
+
+### One person climbing stairs
+
+Mean error fell from 55.8 to 54.2 mm after adaptation. Both 256 models kept up with the 30 Hz replay.
+
+<p align="center">
+  <a href="figures/stairs.mp4?raw=1">
+    <img src="figures/stairs.webp" width="896" alt="Side-by-side 3D predictions of a person climbing stairs, with the joint error of each model plotted below.">
+  </a><br>
+  <a href="figures/stairs.mp4?raw=1">Download stairs.mp4</a>
 </p>
 
 ## Results
