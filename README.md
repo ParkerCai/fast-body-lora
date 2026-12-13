@@ -60,6 +60,37 @@ The scripts were run on Ubuntu (WSL) with one RTX 5090. Training one model takes
 
 Outputs go to `~/projects/cs5100-out`. Set `PY`, `DATA` or `OUT` to change the Python binary, the dataset folder or the output folder.
 
+## Optional video stabilization
+
+Use `--stabilize` to reduce sudden jumps when a wrist or ankle disappears behind a body.
+The filter estimates which joints are hidden from the predicted meshes, smooths each person's joint angles
+and rebuilds the joints and mesh together. It uses only current and past frames. Smoothing can add lag
+and increase single-frame error. It is off by default and was disabled for training and the results above.
+
+For a two-person example, run these commands in the model environment after step 4.
+Omit both LoRA flags to try the base model.
+
+```bash
+out=$(mktemp -d "$HOME/projects/cs5100-out/wrist-review.XXXXXXXX")
+python scripts/infer_3dpw.py --data_dir "$HOME/data/3DPW" --split test \
+    --sequence downtown_arguing_00 --frame_range 498 520 --img_size 256 \
+    --lora "$HOME/projects/cs5100-out/lora_256_pose_seed0/lora_best.pt" --lora_merge \
+    --stabilize --out_dir "$out"
+python eval/eval_12joints.py --run raw="$out/samples" --run stabilized="$out/samples_stabilized"
+```
+
+- `--frame_range 498 520` selects frames 498 through 519 at 30 Hz. Use consecutive frames.
+  Evenly spaced samples from `--max_samples` can leave gaps that reset the filter.
+- `samples/` contains the original predictions and decoder tokens. Matching files in `samples_stabilized/`
+  contain the filtered joints, pose and shape parameters. Use a fresh output directory for each run.
+- `timing_stats.json` reports filtering and mesh reconstruction time per video frame under `stabilization`.
+  Model timing is per person.
+
+For another video source, use one [PoseStabilizer](scripts/pose_stabilization.py) per stream.
+Pass each frame's people together with stable track IDs and a timestamp in seconds to `update()`.
+Call `reset()` at a cut or when reassigning an ID. Use `BodyRig.rebuild()` to get matching joints and vertices.
+Run the NumPy tests with `python -m unittest discover -s tests`.
+
 ## Layout
 
 | Path | What |
