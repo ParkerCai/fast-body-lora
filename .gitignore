@@ -7,6 +7,7 @@ desktop.ini
 *.pt
 *.pth
 *.mp4
+!/figures/two-person-pose.mp4
 demo_stairs/
 
 # Local-only files in the project folder

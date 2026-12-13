@@ -9,6 +9,19 @@ weights, so the model has the same layers and the same speed as before.
 
 Course project for CS 5100 Foundations of AI, Northeastern University, Fall 2026.
 
+## Two-person demo
+
+The adapted model processes two 256 × 256 crops from the same [3DPW](https://virtualhumans.mpi-inf.mpg.de/3DPW/) frame in one batch.
+Purple and teal mark the 12 predicted joints for each person. The rotating view shows the poses
+before [temporal stabilization](#optional-video-stabilization).
+
+<p align="center">
+  <a href="figures/two-person-pose.mp4?raw=1">
+    <img src="figures/two-person-pose.webp" width="448" alt="Two gray 3D figures with purple and teal joints face each other as the person on the right raises both hands.">
+  </a><br>
+  <a href="figures/two-person-pose.mp4?raw=1">Download the demo (MP4, 1.9 MB)</a> · 8 seconds · 30 fps playback
+</p>
+
 ## Results
 
 3DPW test set, 2,000 frames, error in mm on 12 limb joints, mean ± std over 3 seeds.
